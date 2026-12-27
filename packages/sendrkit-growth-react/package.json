@@ -1,6 +1,6 @@
 {
   "name": "@sendrkit/growth-react",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-iframe MIT headless React hooks and CSS-variable data visualizations for SendrKit Local Growth",
   "license": "MIT",
   "homepage": "https://sendrkit.com",

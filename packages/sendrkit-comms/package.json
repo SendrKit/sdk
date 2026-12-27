@@ -1,6 +1,6 @@
 {
   "name": "@sendrkit/comms",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-dependency SendrKit server-to-server Email, SMS, Voice, Calendar, HMAC webhook, and composer utility SDK",
   "license": "MIT",
   "homepage": "https://sendrkit.com",

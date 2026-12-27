@@ -1,6 +1,6 @@
 {
   "name": "@sendrkit/growth",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-dependency SendrKit headless Local Growth, AEO, Geo-Grid, Reputation, Loyalty, Playbooks, and Ask AI SDK",
   "license": "MIT",
   "homepage": "https://sendrkit.com",

@@ -1,7 +1,7 @@
 {
   "name": "sendrkit-sdk",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Official MIT-licensed SendrKit SDK packages (@sendrkit/comms, @sendrkit/growth, @sendrkit/growth-react, @sendrkit/voice-sdk)",
   "license": "MIT",
   "homepage": "https://sendrkit.com",

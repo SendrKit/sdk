@@ -20,7 +20,7 @@ import {
 
 const pkgRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-describe('@sendrkit/growth clean-room MIT SDK v0.2.0', () => {
+describe('@sendrkit/growth clean-room MIT SDK v0.2.1', () => {
   it('resolves prod, staging, env var, and custom SendrKit API origins cleanly', () => {
     const prevEnv = process.env.SENDRKIT_ENV;
     const prevUrl = process.env.SENDRKIT_API_URL;

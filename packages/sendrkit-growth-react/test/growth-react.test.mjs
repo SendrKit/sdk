@@ -7,7 +7,7 @@ import { assertCleanText } from '../../../scripts/clean-room-guard.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-describe('@sendrkit/growth-react clean-room MIT UI package v0.2.0', () => {
+describe('@sendrkit/growth-react clean-room MIT UI package v0.2.1', () => {
   it('emits ESM, CJS, and d.ts exports with primary useSendrKitAskAi hook and zero vendor, iframe, or purple leaks', () => {
     const esm = readFileSync(resolve(root, 'dist/index.mjs'), 'utf8');
     const cjs = readFileSync(resolve(root, 'dist/index.cjs'), 'utf8');

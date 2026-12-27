@@ -1,6 +1,6 @@
 {
   "name": "@sendrkit/voice-sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "SendrKit Browser WebRTC Voice SDK",
   "license": "MIT",
   "homepage": "https://sendrkit.com",
