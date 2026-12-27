@@ -1,0 +1,60 @@
+{
+  "name": "@sendrkit/comms",
+  "version": "0.2.0",
+  "description": "Zero-dependency SendrKit server-to-server Email, SMS, Voice, Calendar, HMAC webhook, and composer utility SDK",
+  "license": "MIT",
+  "homepage": "https://sendrkit.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SendrKit/sdk.git",
+    "directory": "packages/sendrkit-comms"
+  },
+  "keywords": [
+    "sendrkit",
+    "email",
+    "sms",
+    "10dlc",
+    "voice",
+    "calendar",
+    "webhooks"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./utils": {
+      "types": "./dist/utils.d.ts",
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:clean": "node scripts/pack-clean.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  }
+}

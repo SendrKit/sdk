@@ -1,0 +1,60 @@
+{
+  "name": "@sendrkit/growth",
+  "version": "0.2.0",
+  "description": "Zero-dependency SendrKit headless Local Growth, AEO, Geo-Grid, Reputation, Loyalty, Playbooks, and Ask AI SDK",
+  "license": "MIT",
+  "homepage": "https://sendrkit.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SendrKit/sdk.git",
+    "directory": "packages/sendrkit-growth"
+  },
+  "keywords": [
+    "sendrkit",
+    "local-growth",
+    "aeo",
+    "geogrid",
+    "reputation",
+    "loyalty",
+    "playbooks"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.mjs",
+      "require": "./dist/client.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:clean": "node scripts/pack-clean.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

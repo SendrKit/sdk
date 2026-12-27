@@ -1,0 +1,55 @@
+name: Publish SendrKit SDKs
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build, test, and audit without publishing to npm'
+        required: false
+        type: boolean
+        default: false
+      provenance:
+        description: 'Generate public npm provenance attestations (requires public GitHub repository)'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Upgrade npm CLI for OIDC Trusted Publishing
+        run: npm install -g npm@11.6.2
+
+      - name: Install workspace dependencies
+        run: npm ci
+
+      - name: Build, test, pack, and clean-room IP audit all 4 SDKs
+        run: node scripts/verify-sendrkit-sdks.mjs --out ./release-tarballs
+
+      - name: Publish certified tarballs via OIDC Trusted Publishing
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+        env:
+          NPM_CONFIG_PROVENANCE: ${{ github.event_name == 'workflow_dispatch' && inputs.provenance == false && 'false' || 'true' }}
+        run: |
+          for pkg in sendrkit-comms sendrkit-growth sendrkit-growth-react sendrkit-voice-sdk; do
+            tgz=$(ls ./release-tarballs/${pkg}-*.tgz | head -n 1)
+            echo "Publishing ${tgz} (provenance=${NPM_CONFIG_PROVENANCE})..."
+            npm publish "${tgz}" --access public
+          done

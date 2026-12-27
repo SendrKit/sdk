@@ -1,0 +1,29 @@
+{
+  "name": "sendrkit-sdk",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Official MIT-licensed SendrKit SDK packages (@sendrkit/comms, @sendrkit/growth, @sendrkit/growth-react, @sendrkit/voice-sdk)",
+  "license": "MIT",
+  "homepage": "https://sendrkit.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SendrKit/sdk.git"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspaces",
+    "verify": "node scripts/verify-sendrkit-sdks.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}

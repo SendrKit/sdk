@@ -1,0 +1,28 @@
+name: Verify SendrKit SDKs
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+
+      - name: Install workspace dependencies
+        run: npm ci
+
+      - name: Build, typecheck, test, pack, and audit all 4 SDKs
+        run: node scripts/verify-sendrkit-sdks.mjs --out ./release-tarballs
